@@ -1,6 +1,8 @@
 ## 1. Unauthorized Restaurant Access
 **Risk:** An unauthorized user can access and modify restaurant menus or information.
+
 **Impact:** Restaurants could lose control over their menus, and sensitive information about locations and menus could be exposed. Additionally, customers could receive incorrect or misleading menu information, harming user trust and experience.
+
 **Protection Measures:** We validate JWT tokens for every request and protect resources through `@UseGuards(GqlAuthGuard)`. Before any modification actions are allowed, we verify that the user has appropriate permissions to ensure only authorized access.
 
 ## 2. User Data Protection
