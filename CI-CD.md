@@ -3,6 +3,7 @@
 The MenuMaker backend server is hosted on AWS (Account: `608961235058`) in the `eu-north-1` region, utilizing ECS with Fargate for container orchestration.
 
 
+
 ### API Endpoints
 - **Staging API Endpoint:** [http://is-staging-lb-952812736.eu-north-1.elb.amazonaws.com/](is-staging-lb-952812736.eu-north-1.elb.amazonaws.com)
 - **Production API Endpoint:** [http://is-production-lb-2078088807.eu-north-1.elb.amazonaws.com/
@@ -74,4 +75,11 @@ Authentication is handled using an AWS OIDC (OpenID Connect) provider linked to 
 - The `dev` branch is configured to deploy the backend to the **is-staging** environment.
 
 ### Deployments
+
+The deployment process follows these steps using github actions:
+1. **Build**: Docker images are built and pushed to AWS ECR Public
+2. **Task Definition**: The ECS task definition is updated with the new image
+3. **Deployment**: The updated task definition is deployed to the ECS cluster
+4. **Validation**: The service stability is monitored automatically
+
 The backend deployments can be seen [here](https://github.com/adelinaenache/MenuMaker/actions).
