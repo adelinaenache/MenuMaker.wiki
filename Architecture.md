@@ -1,5 +1,25 @@
 # C4 diagrams
 
+The backend uses NestJS's GraphQL schema-first approach, providing robust dependency injection and built-in support for guards and interceptors. Prisma ORM handles database operations with PostgreSQL, offering type-safe operations and automatic migrations. JWT authentication with refresh tokens ensures secure session management and prevents unauthorized access.
+
+The infrastructure is built on AWS ECS Fargate for serverless container orchestration, enabling automatic scaling based on demand. GitHub Actions manages the CI/CD pipeline, implementing blue-green deployments for zero downtime. AWS Secrets Manager securely stores sensitive information.
+
+The development workflow is automated with ESLint and Prettier for consistent code style, Jest for comprehensive testing, and GraphQL Codegen for type safety. Prisma migrations manage database versioning.
+
+## Key architectural patterns
+### Clean architecture 
+The codebase follows Clean Architecture principles by organizing code into layers:
+ - the **domain layer** that is handled by the Prisma Client 
+ - the **application layer** that is implemented in the specific layers. 
+ - the **presentation layer** that contains graphql resolvers.
+
+
+## DTO pattern
+The project implements the DTO pattern to handle data transfer between layers:
+- the **Input DTOs** that define the shape of incoming data and handle validation
+- the **Output DTOs** that define the shape of outgoing data
+- the **Transformation layer** that converts between DTOs and domain entities
+
 ## System Diagram
 ![structurizr-102966-SystemContext](https://github.com/user-attachments/assets/8af9bc56-faa8-4366-ac47-0821453e536a)
 ## Container Diagrams 
@@ -11,10 +31,10 @@
 # Non-Functional Requirements
 
 ## Performance
-The application leverages Next.js Server-Side Rendering (SSR) to deliver optimal performance. Initial page loads are optimized to be fast thanks to SSR, which renders pages on the server before sending them to the client. This approach ensures that users see content immediately, even before JavaScript is loaded and executed. Subsequent interactions are handled by client-side JavaScript. The backend API maintains sub-500ms response times for critical operations.
+The application uses Next.js Server-Side Rendering (SSR) to deliver optimal performance. Initial page loads are optimized to be fast thanks to SSR, which renders pages on the server before sending them to the client. This approach ensures that users see content immediately, even before JavaScript is loaded and executed. Subsequent interactions are handled by client-side JavaScript. The backend API maintains sub-500ms response times for critical operations.
 
 ## Scalability
-The application is built with robust scalability in mind, leveraging AWS infrastructure for optimal performance. The backend runs on AWS ECS with Fargate, providing serverless container orchestration that automatically scales based on demand. Each environment has dedicated ECS clusters, allowing for isolated scaling and resource management.
+The application is built with robust scalability in mind, using AWS infrastructure for optimal performance. The backend runs on AWS ECS with Fargate, providing serverless container orchestration that automatically scales based on demand. Each environment has dedicated ECS clusters, allowing for isolated scaling and resource management.
 
 The system utilizes Application Load Balancers (ALB) to distribute traffic across backend containers. Health checks are performed on the /health API endpoint to ensure only healthy instances receive traffic. Currently configured with one running task per service, the architecture supports auto-scaling based on traffic patterns, allowing the system to handle increased loads by dynamically adding more container instances.
 
