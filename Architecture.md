@@ -6,8 +6,8 @@ The infrastructure is built on AWS ECS Fargate for serverless container orchestr
 
 The development workflow is automated with ESLint and Prettier for consistent code style, Jest for comprehensive testing, and GraphQL Codegen for type safety. Prisma migrations manage database versioning.
 
-## Key architectural patterns
-### Clean architecture 
+
+## Clean architecture 
 The codebase follows Clean Architecture principles by organizing code into layers:
  - the **domain layer** that is handled by the Prisma Client 
  - the **application layer** that is implemented in the specific layers. 
