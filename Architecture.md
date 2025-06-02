@@ -60,6 +60,12 @@ On the frontend, we're using React components that offer XSS protection through 
 Via the Nest guard such as `@UseGuards(GqlAuthGuard)` it's easy to control access on specific resources.
 
 
-## Usability
-The application features a responsive design that adapts to various screen sizes, with clear error messages and intuitive navigation. The user interface follows modern design principles and includes accessibility features such as keyboard navigation support.
+## Maintainability
+
+The backend uses NestJS guards to maintain clean and organized code. For example, decorators such as  `@UseGuards(GqlAuthGuard)` decorator ensures that only authenticated users can access certain GraphQL operations, like creating a restaurant. This separation of concerns keeps the business logic clean and makes it easier to modify authentication rules without touching the core business logic.
+
+Code quality is maintained through automated tools. ESLint and Prettier are configured to format code on save, ensuring consistent style across the codebase. This means that developers don't need to worry about formatting the code is automatically prettified when saved, reducing merge conflicts and maintaining readability.
+
+The frontend components are organized in a dedicated `@components` folder, which helps maintain consistent styling and reusability. For example, UI elements like buttons, forms, and navigation are grouped together, making it easy to change a component such as a button and see it changing across the codebase.
+
 
