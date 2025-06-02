@@ -1,5 +1,7 @@
 ## 1. Unauthorized Restaurant Access
-**Risk:** An unauthorized user can access and modify restaurant menus or information. **Impact:** Restaurants could lose control over their menus, and sensitive information about locations and menus could be exposed. Additionally, customers could receive incorrect or misleading menu information, harming user trust and experience. **Protection Measures:** We validate JWT tokens for every request and protect resources through `@UseGuards(GqlAuthGuard)`. Before any modification actions are allowed, we verify that the user has appropriate permissions to ensure only authorized access.
+**Risk:** An unauthorized user can access and modify restaurant menus or information.
+**Impact:** Restaurants could lose control over their menus, and sensitive information about locations and menus could be exposed. Additionally, customers could receive incorrect or misleading menu information, harming user trust and experience.
+**Protection Measures:** We validate JWT tokens for every request and protect resources through `@UseGuards(GqlAuthGuard)`. Before any modification actions are allowed, we verify that the user has appropriate permissions to ensure only authorized access.
 
 ## 2. User Data Protection
 **Risk:** Exposure of sensitive restaurant and customer data. **Impact:** Restaurants may lose access to their accounts, menu and order information could be compromised, and customers might be subjected to phishing attacks. **Protection Measures:** Passwords are secured using bcryptjs, with only password hashes stored in the database. We enforce password complexity rules to minimize the risk of weak credentials being exploited.
