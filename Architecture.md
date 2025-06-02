@@ -68,4 +68,5 @@ Code quality is maintained through automated tools. ESLint and Prettier are conf
 
 The frontend components are organized in a dedicated `@components` folder, which helps maintain consistent styling and reusability. For example, UI elements like buttons, forms, and navigation are grouped together, making it easy to change a component such as a button and see it changing across the codebase.
 
+The usage of Prisma comes with two benefits of maintainability: First, it's easy to change the underlying database if ever needed. Secondly, it keeps a consistent model that is updated via the generated migrations. The migrations are deployed whenever the docker container is built. 
 
